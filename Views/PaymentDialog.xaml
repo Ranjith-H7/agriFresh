@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BillingApp.Views.PaymentDialog"
+        Title="Edit Payment" Width="420" Height="400"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#1A1A2E">
+    
+    <Window.Styles>
+        <!-- TextBox styling for dialogs -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox:pointerover">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox:pointerover /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox /template/ TextPresenter">
+            <Setter Property="TextElement.Foreground" Value="#1A1A2E"/>
+        </Style>
+        
+        <!-- ComboBox styling -->
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="ComboBox:pointerover">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="ComboBox /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="ComboBox:pointerover /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        
+        <!-- Save Button - NO HOVER COLOR CHANGE -->
+        <Style Selector="Button#SaveButton">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#SaveButton:pointerover">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#SaveButton:pressed">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <!-- Cancel Button - NO HOVER COLOR CHANGE -->
+        <Style Selector="Button#CancelButton">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#CancelButton:pointerover">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#CancelButton:pressed">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+    
+    <Grid Margin="25">
+        <StackPanel>
+            <TextBlock Text="💰 Payment Details" FontSize="20" FontWeight="Bold" 
+                       Foreground="#4ECCA3" Margin="0,0,0,15"/>
+            
+            <!-- Order Info -->
+            <Border Background="#16213E" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock x:Name="BillInfoTextBlock" Foreground="White" FontWeight="Bold" FontSize="14"/>
+                    <TextBlock x:Name="TotalAmountTextBlock" Foreground="#4ECCA3" Margin="0,8,0,0" FontSize="13"/>
+                    <TextBlock x:Name="CurrentPaidTextBlock" Foreground="#FFA500" Margin="0,5,0,0" FontSize="13"/>
+                    <TextBlock x:Name="BalanceTextBlock" Foreground="#E94560" Margin="0,5,0,0" FontSize="13" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Payment Status -->
+            <TextBlock Text="Payment Status:" Foreground="#4ECCA3" Margin="0,0,0,5" FontWeight="Bold"/>
+            <ComboBox x:Name="StatusComboBox" Margin="0,0,0,15" Padding="12"
+                      Background="#FFFFFF" Foreground="#1A1A2E" HorizontalAlignment="Stretch"
+                      BorderBrush="#4ECCA3" BorderThickness="2" CornerRadius="6" FontSize="14">
+                <ComboBoxItem Content="Pending" Tag="Pending"/>
+                <ComboBoxItem Content="Partial" Tag="Partial"/>
+                <ComboBoxItem Content="Paid" Tag="Paid"/>
+            </ComboBox>
+            
+            <!-- Amount Paid -->
+            <TextBlock Text="Amount Paid (₹):" Foreground="#4ECCA3" Margin="0,0,0,5" FontWeight="Bold"/>
+            <TextBox x:Name="AmountTextBox" Margin="0,0,0,25" Padding="12"
+                     Background="#FFFFFF" Foreground="#1A1A2E" FontSize="14"
+                     BorderBrush="#4ECCA3" BorderThickness="2" CornerRadius="6"
+                     Watermark="Enter amount paid"/>
+            
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                <Button x:Name="SaveButton" Content="✓ Save" Width="110" Height="40" Margin="0,0,10,0" 
+                        Click="OkButton_Click" IsDefault="True"
+                        Background="#107C10" Foreground="White" FontWeight="Bold" CornerRadius="6"/>
+                <Button x:Name="CancelButton" Content="✕ Cancel" Width="110" Height="40" 
+                        Click="CancelButton_Click" IsCancel="True"
+                        Background="#D13438" Foreground="White" FontWeight="Bold" CornerRadius="6"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

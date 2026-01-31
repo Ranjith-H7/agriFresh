@@ -1,0 +1,133 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BillingApp.Views.ProductDialog"
+        Title="Add/Edit Product" Height="450" Width="520"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#1A1A2E">
+    
+    <Window.Styles>
+        <!-- TextBox styling for dialogs -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox:pointerover">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="TextBox /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox:pointerover /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox /template/ TextPresenter">
+            <Setter Property="TextElement.Foreground" Value="#1A1A2E"/>
+        </Style>
+        
+        <!-- ComboBox styling -->
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="ComboBox:pointerover">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A2E"/>
+        </Style>
+        <Style Selector="ComboBox /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="ComboBox:pointerover /template/ Border">
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        
+        <!-- Save Button - NO HOVER COLOR CHANGE -->
+        <Style Selector="Button#SaveButton">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#SaveButton:pointerover">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#SaveButton:pressed">
+            <Setter Property="Background" Value="#107C10"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <!-- Cancel Button - NO HOVER COLOR CHANGE -->
+        <Style Selector="Button#CancelButton">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#CancelButton:pointerover">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button#CancelButton:pressed">
+            <Setter Property="Background" Value="#D13438"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+    
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📦 Product Details" FontSize="20" FontWeight="Bold" 
+                   Foreground="#4ECCA3" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBlock Text="Product Name:" FontWeight="Bold" Foreground="#4ECCA3"/>
+                <TextBlock Text=" *" Foreground="#E94560" FontWeight="Bold"/>
+            </StackPanel>
+            <TextBox x:Name="NameTextBox" Margin="0,0,0,15" Padding="12" 
+                     Background="#FFFFFF" Foreground="#1A1A2E" FontSize="14"
+                     BorderBrush="#4ECCA3" BorderThickness="2" CornerRadius="6"
+                     Watermark="Enter product name (required)"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBlock Text="Unit:" FontWeight="Bold" Foreground="#4ECCA3"/>
+                <TextBlock Text=" *" Foreground="#E94560" FontWeight="Bold"/>
+            </StackPanel>
+            <ComboBox x:Name="UnitComboBox" Margin="0,0,0,15" Padding="12" 
+                      Background="#FFFFFF" Foreground="#1A1A2E" HorizontalAlignment="Stretch"
+                      BorderBrush="#4ECCA3" BorderThickness="2" CornerRadius="6" FontSize="14">
+                <ComboBoxItem Content="kg" IsSelected="True"/>
+                <ComboBoxItem Content="packet"/>
+                <ComboBoxItem Content="piece"/>
+                <ComboBoxItem Content="liter"/>
+                <ComboBoxItem Content="gram"/>
+                <ComboBoxItem Content="box"/>
+            </ComboBox>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBlock Text="Price (₹):" FontWeight="Bold" Foreground="#4ECCA3"/>
+                <TextBlock Text=" *" Foreground="#E94560" FontWeight="Bold"/>
+            </StackPanel>
+            <TextBox x:Name="PriceTextBox" Margin="0,0,0,15" Padding="12" 
+                     Background="#FFFFFF" Foreground="#1A1A2E" FontSize="14"
+                     BorderBrush="#4ECCA3" BorderThickness="2" CornerRadius="6"
+                     Watermark="Enter price (required)"/>
+            
+            <TextBlock x:Name="ErrorTextBlock" Foreground="#E94560" FontSize="12" 
+                       Margin="0,0,0,10" TextWrapping="Wrap" IsVisible="False"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="SaveButton" Content="💾 Save Product" Width="140" Height="42" Margin="0,0,10,0" Click="SaveButton_Click" 
+                    IsDefault="True" Background="#107C10" Foreground="White" FontWeight="Bold" CornerRadius="6" FontSize="14"/>
+            <Button x:Name="CancelButton" Content="✕ Cancel" Width="110" Height="42" Click="CancelButton_Click" 
+                    IsCancel="True" Background="#D13438" Foreground="White" FontWeight="Bold" CornerRadius="6" FontSize="14"/>
+        </StackPanel>
+    </Grid>
+</Window>

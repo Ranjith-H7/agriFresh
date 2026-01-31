@@ -1,0 +1,33 @@
+# Build results
+bin/
+obj/
+publish/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.swp
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+*.app/
+
+# Database
+*.db
+*.db-journal
+
+# IDE
+.idea/
+*.sln.ide/
+
+# Logs
+*.log
+
+# Exported files (user data)
+BillingApp_Exports/
+BillingApp_Notes.json
+BillingApp_Notes.txt

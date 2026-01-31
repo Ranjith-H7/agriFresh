@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BillingApp", "BillingApp.csproj", "{A7201CA5-8BD0-9D2D-FA33-6155B3F217DD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A7201CA5-8BD0-9D2D-FA33-6155B3F217DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7201CA5-8BD0-9D2D-FA33-6155B3F217DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7201CA5-8BD0-9D2D-FA33-6155B3F217DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7201CA5-8BD0-9D2D-FA33-6155B3F217DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {87F90341-3737-432B-9959-0A5593B11A6D}
+	EndGlobalSection
+EndGlobal
